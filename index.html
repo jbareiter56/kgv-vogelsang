@@ -1,1 +1,333 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KGV Vogelsang e.V. – Kleingartenverein</title>
+    <style>
+        /* Grundlegende Variablen & Farben */
+        :root {
+            --primary: #2d5a27;      /* Sattes Gartengrün */
+            --primary-light: #4a8242;
+            --accent: #d97706;       /* Warmes Sonnengelb/Orange */
+            --bg-light: #f8faf7;
+            --text-dark: #1f2937;
+            --text-muted: #4b5563;
+            --white: #ffffff;
+        }
 
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+        }
+
+        /* Navigation */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero-Bereich (Kopfbild/Banner) */
+        .hero {
+            background: linear-gradient(rgba(45, 90, 39, 0.8), rgba(45, 90, 39, 0.85)), 
+                        url('https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1400&q=80') center/cover;
+            color: var(--white);
+            text-align: center;
+            padding: 5rem 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 650px;
+            margin: 0 auto 2rem auto;
+            opacity: 0.95;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: var(--white);
+            padding: 0.8rem 1.8rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background-color: #b45309;
+        }
+
+        /* Allgemeine Sektionen */
+        section {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 4rem 1.5rem;
+        }
+
+        h2 {
+            color: var(--primary);
+            font-size: 1.9rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 0.5rem;
+        }
+
+        /* Karten-Grid für Aktuelles & Infos */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--primary);
+        }
+
+        .card h3 {
+            margin-bottom: 0.75rem;
+            color: var(--primary);
+        }
+
+        .date-badge {
+            display: inline-block;
+            background: #e8f5e9;
+            color: var(--primary);
+            font-size: 0.85rem;
+            font-weight: bold;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            margin-bottom: 0.8rem;
+        }
+
+        /* Downloads / Formulare */
+        .download-list {
+            list-style: none;
+            background: var(--white);
+            border-radius: 8px;
+            padding: 1rem 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .download-list li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #f3f4f6;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .download-list li:last-child {
+            border-bottom: none;
+        }
+
+        /* Footer & Impressum */
+        footer {
+            background-color: #1f2937;
+            color: #d1d5db;
+            padding: 3rem 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .footer-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        footer h4 {
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        footer a {
+            color: #9ca3af;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: var(--white);
+        }
+
+        /* Mobile Anpassung */
+        @media (max-width: 600px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">🌱 KGV Vogelsang e.V.</a>
+            <nav>
+                <ul>
+                    <li><a href="#ueber-uns">Über uns</a></li>
+                    <li><a href="#aktuelles">Termine</a></li>
+                    <li><a href="#garten-gesucht">Freie Gärten</a></li>
+                    <li><a href="#downloads">Downloads</a></li>
+                    <li><a href="#kontakt">Kontakt</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Kopfbereich / Willkommen -->
+    <div class="hero">
+        <h1>Willkommen im KGV Vogelsang</h1>
+        <p>Deine grüne Oase mitten in der Stadt. Gemeinschaft, Natur erleben und eigenes Obst und Gemüse anbauen.</p>
+        <a href="#garten-gesucht" class="btn">Freie Parzellen ansehen</a>
+    </div>
+
+    <!-- Über uns -->
+    <section id="ueber-uns">
+        <h2>Über unseren Verein</h2>
+        <p style="margin-bottom: 1rem;">
+            Seit unserer Gründung bietet der Kleingartenverein Vogelsang e.V. Familien, Naturfreunden und Hobbygärtnern einen Ort der Erholung und des gemeinsamen Gärtnerns. Unsere Anlage umfasst rund [Anzahl] Parzellen mit liebevoll gepflegten Gärten, alten Obstbäumen und einem gemütlichen Vereinsheim.
+        </p>
+        <p>
+            Wir legen großen Wert auf naturnahes Gärtnern, gute Nachbarschaft und ein lebendiges Vereinsleben für Jung und Alt.
+        </p>
+    </section>
+
+    <!-- Aktuelles & Termine -->
+    <section id="aktuelles">
+        <h2>Aktuelles & Termine</h2>
+        <div class="grid">
+            <div class="card">
+                <span class="date-badge">Frühjahr 2027</span>
+                <h3>Wasseranstellung & Saisonstart</h3>
+                <p>Das Wasser in der Anlage wird wieder angestellt. Bitte denkt daran, alle Wasserhähne in euren Parzellen vorher zu schließen.</p>
+            </div>
+            <div class="card">
+                <span class="date-badge">Termin folgt</span>
+                <h3>Gemeinschaftsarbeit</h3>
+                <p>Treffpunkt ist wie gewohnt um 09:00 Uhr am Vereinsheim. Bitte eigenes Werkzeug und Handschuhe mitbringen.</p>
+            </div>
+            <div class="card">
+                <span class="date-badge">Sommer 2027</span>
+                <h3>Sommerfest im Vogelsang</h3>
+                <p>Wir feiern gemeinsam mit Musik, Grillgut und Kuchenbuffet. Gäste und Nachbarn sind herzlich willkommen!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Freie Gärten / Bewerbung -->
+    <section id="garten-gesucht">
+        <h2>Interesse an einem Kleingarten?</h2>
+        <div class="card">
+            <h3>So kommst du zu deiner eigenen Parzelle</h3>
+            <p style="margin-bottom: 1rem;">
+                Du möchtest selbst Gemüse anbauen und deine Freizeit im Grünen verbringen? Gelegentlich werden in unserer Anlage Gärten frei. Da die Nachfrage hoch ist, führen wir eine Warteliste.
+            </p>
+            <p>
+                <strong>Nächster Schritt:</strong> Lade dir unten den Aufnahmeantrag herunter oder schreibe uns direkt eine E-Mail mit deinen Kontaktdaten. Wir melden uns, sobald eine Besichtigung möglich ist!
+            </p>
+        </div>
+    </section>
+
+    <!-- Downloads -->
+    <section id="downloads">
+        <h2>Wichtige Dokumente & Formulare</h2>
+        <ul class="download-list">
+            <li>
+                <span>📄 Aufnahmeantrag / Bewerbung um einen Garten (PDF)</span>
+                <a href="#" style="color: var(--primary); font-weight: bold;">Herunterladen</a>
+            </li>
+            <li>
+                <span>📄 Gartenordnung des KGV Vogelsang (PDF)</span>
+                <a href="#" style="color: var(--primary); font-weight: bold;">Herunterladen</a>
+            </li>
+            <li>
+                <span>📄 Vereinssatzung (PDF)</span>
+                <a href="#" style="color: var(--primary); font-weight: bold;">Herunterladen</a>
+            </li>
+        </ul>
+    </section>
+
+    <!-- Footer / Kontakt & Impressum -->
+    <footer id="kontakt">
+        <div class="footer-content">
+            <div>
+                <h4>Kontakt</h4>
+                <p>Kleingartenverein Vogelsang e.V.</p>
+                <p>Musterweg 12<br>42109 Wuppertal (Beispiel)</p>
+                <p style="margin-top: 0.5rem;">E-Mail: <a href="mailto:info@kgv-vogelsang.de">info@kgv-vogelsang.de</a></p>
+            </div>
+            <div>
+                <h4>Sprechstunde Vorstand</h4>
+                <p>Jeden 1. Samstag im Monat<br>10:00 – 12:00 Uhr im Vereinsheim</p>
+            </div>
+            <div>
+                <h4>Rechtliches</h4>
+                <p><a href="#">Impressum</a></p>
+                <p><a href="#">Datenschutzerklärung</a></p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
